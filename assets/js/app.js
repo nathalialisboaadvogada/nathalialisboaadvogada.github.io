@@ -192,7 +192,7 @@ function initScrollytelling() {
 
 /* ========================================================
    4. MODAL DE TRIAGEM & WHATSAPP OFICIAL DRA. NATHALIA LISBOA
-      Tel/WhatsApp Oficial: (21) 96920-5763
+      Tel/WhatsApp Oficial: (21) 98180-1373
    ======================================================== */
 function initEmergencyModal() {
   const openModalBtns = document.querySelectorAll('.js-open-emergency-modal');
@@ -247,7 +247,7 @@ function initEmergencyModal() {
       const reason = document.getElementById('emergencyReason')?.value || 'Consultoria Jurídica';
       const details = document.getElementById('caseDetails')?.value || 'Solicito análise do meu caso.';
 
-      const whatsappNumber = '5521969205763';
+      const whatsappNumber = '5521981801373';
       const message = encodeURIComponent(
         `⚖️ *ATENDIMENTO JURÍDICO — DRA. NATHÁLIA LISBOA*\n\n` +
         `👤 *Cliente:* ${name}\n` +
