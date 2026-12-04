@@ -1,0 +1,211 @@
+/* ========================================================
+   DRA. NATHÁLIA LISBOA — design escuro, leve e clean
+   ======================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Geist:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root { color-scheme: dark; }
+body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+.overflow-x-clip { overflow-x: clip; }
+.font-display { font-family: 'Cormorant Garamond', Georgia, serif; }
+.font-geist { font-family: 'Geist', sans-serif; }
+.font-instrument { font-family: 'Instrument Serif', serif; }
+
+/* Tipografia */
+.monumental-title,
+.monumental-section-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+.monumental-title { font-size: clamp(2.6rem, 5vw, 4.25rem); line-height: 1.05; }
+.monumental-section-title { font-size: clamp(2.1rem, 3.6vw, 3rem); line-height: 1.1; }
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #C5A059;
+}
+
+/* Navegação, botões e links */
+.nav-link { transition: color 0.2s; }
+.nav-link:hover { color: #E9D8AE; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.75rem;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.btn-primary { background: #C5A059; color: #101114; }
+.btn-primary:hover { background: #D8BB7C; }
+.btn-outline { border-color: #3A3B42; color: #F4F1EC; }
+.btn-outline:hover { border-color: #C5A059; }
+.btn-light { background: #fff; color: #6B1D22; }
+.btn-light:hover { background: #F3EEE7; }
+/* mantém o "hidden" do Tailwind em botões responsivos */
+@media (max-width: 639px) { .btn.hidden { display: none; } }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #D9BC80;
+}
+.text-link svg { transition: transform 0.2s; }
+.text-link:hover svg { transform: translateX(3px); }
+
+:focus-visible { outline: 2px solid #B08D4F; outline-offset: 3px; }
+
+/* Retrato */
+.portrait img { border-radius: 200px 200px 20px 20px; box-shadow: 0 30px 60px -30px rgba(20, 21, 25, 0.35); }
+
+/* Cards de atuação */
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 2rem;
+  background: #17181C;
+  border: 1px solid #2A2B31;
+  border-radius: 20px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+.feature-card:hover { border-color: #B08D4F; box-shadow: 0 20px 40px -28px rgba(0, 0, 0, 0.8); }
+.card-icon { width: 28px; height: 28px; color: #C5A059; stroke-width: 1.5; margin-bottom: 1.5rem; }
+.card-tag { font-size: 0.68rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #C5A059; margin-bottom: 0.6rem; }
+.feature-card h3 { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.5rem; font-weight: 600; line-height: 1.2; margin-bottom: 0.75rem; }
+.card-text { font-size: 0.875rem; line-height: 1.7; color: #B3AFA8; margin-bottom: 1.5rem; flex: 1; }
+
+/* FAQ */
+.faq-item { border-bottom: 1px solid #2A2B31; }
+.faq-item summary { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.4rem 0; cursor: pointer; font-weight: 600; list-style: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item p { padding-bottom: 1.5rem; font-size: 0.925rem; line-height: 1.75; color: #B3AFA8; }
+.faq-chevron { color: #C5A059; transition: transform 0.25s ease; }
+.faq-item[open] .faq-chevron { transform: rotate(180deg); }
+
+.floating-whatsapp-btn { box-shadow: 0 8px 24px rgba(16, 185, 129, 0.3); }
+.modal-overlay { backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+
+/* ========================================================
+   PALCO 3D FLY-OVER (14.5s @ 60fps — 1440x1152)
+   Ativo sob demanda via rodapé ou ?flyover=1
+   ======================================================== */
+body.flyover-active {
+  background: radial-gradient(circle at 50% 50%, #f9fbfb 0%, #f2f3f6 100%) !important;
+  overflow: hidden !important;
+  height: 100vh !important;
+  width: 100vw !important;
+  user-select: none;
+}
+
+#flyoverViewport {
+  display: none;
+}
+
+body.flyover-active #flyoverViewport {
+  display: flex;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 50%, #f9fbfb 0%, #f2f3f6 100%);
+  overflow: hidden;
+}
+
+#flyoverStage {
+  position: relative;
+  width: 1440px;
+  height: 1152px;
+  perspective: 1880px;
+  transform-style: preserve-3d;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, #f9fbfb 0%, #f2f3f6 100%);
+  box-shadow: 0 30px 90px rgba(26, 33, 51, 0.14);
+  border-radius: 16px;
+}
+
+#flyoverCameraRig {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1440px;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+body.flyover-active #pageSheet {
+  width: 1440px;
+  border-radius: 24px;
+  box-shadow: 0 50px 140px rgba(26, 33, 51, 0.22), 0 14px 40px rgba(26, 33, 51, 0.12);
+  transform-style: preserve-3d;
+  will-change: transform, clip-path, border-radius;
+  overflow: visible;
+}
+
+#flyoverDofNear,
+#flyoverDofFar {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 35;
+}
+#flyoverDofNear {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  mask-image: linear-gradient(to bottom, transparent 0%, transparent 64%, rgba(0,0,0,0.65) 82%, rgba(0,0,0,1) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, transparent 64%, rgba(0,0,0,0.65) 82%, rgba(0,0,0,1) 100%);
+}
+#flyoverDofFar {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 22%, transparent 38%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.3) 22%, transparent 38%, transparent 100%);
+}
+
+#flyoverEndCard {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.endcard-word {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(16px);
+  filter: blur(12px);
+  will-change: opacity, transform, filter;
+}
+
+.flyover-floating-tile {
+  position: absolute;
+  border-radius: 22px;
+  background: #FFFFFF;
+  border: 2px solid rgba(200, 162, 90, 0.65);
+  box-shadow: 0 24px 48px rgba(26, 33, 51, 0.26);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 48;
+  will-change: transform, width, height, opacity, filter;
+}
+.flyover-floating-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
